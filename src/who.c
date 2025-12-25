@@ -192,9 +192,14 @@ idle_string (time_t when, time_t boottime)
         return "  .  ";
       else
         {
-          static char idle_hhmm[IDLESTR_LEN];
-          sprintf (idle_hhmm, "%02d:%02d",
-                   seconds_idle / (60 * 60),
+          static char idle_hhmm[IDLESTR_LEN + 1];
+	  int hours = seconds_idle / 60*60;
+	  if (hours < 0)
+	    hours = 0;
+	  else if(hours > 99)
+	    hours = 99;
+          snprintf (idle_hhmm, sizeof(idle_hhmm) ,"%02d:%02d",
+                   hours,
                    (seconds_idle % (60 * 60)) / 60);
           return idle_hhmm;
         }
